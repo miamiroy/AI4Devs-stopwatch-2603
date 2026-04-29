@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f5f5;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .stopwatch {
+      width: min(92vw, 920px);
+      padding: 28px 36px 24px;
+      background: #ffffff;
+      border: 8px solid #111111;
+    }
+
+    .display {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 175px;
+      padding: 14px 64px 22px;
+      background: #e9edff;
+      border: 7px solid #333333;
+      border-radius: 42px;
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 500;
+      line-height: 1;
+      color: #000000;
+      letter-spacing: 0.02em;
+    }
+
+    .milliseconds {
+      position: absolute;
+      right: 12.5%;
+      bottom: 8px;
+      font-size: clamp(1.6rem, 4vw, 3rem);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 130px;
+      margin-top: 34px;
+      padding: 0 30px;
+    }
+
+    button {
+      flex: 1;
+      min-height: 120px;
+      border: 7px solid #333333;
+      border-radius: 18px;
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      color: #000000;
+      cursor: pointer;
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:hover {
+      filter: brightness(0.96);
+    }
+
+    #startStopBtn {
+      background: linear-gradient(#12ff12, #00d900);
+    }
+
+    #clearBtn {
+      background: #ff120d;
+    }
+
+    @media (max-width: 760px) {
+      .stopwatch {
+        padding: 18px;
+      }
+
+      .display {
+        min-height: 125px;
+        padding-inline: 22px;
+        border-radius: 28px;
+      }
+
+      .milliseconds {
+        right: 10%;
+      }
+
+      .controls {
+        gap: 20px;
+        padding: 0;
+      }
+
+      button {
+        min-height: 85px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stopwatch" aria-label="Stopwatch application">
+    <section class="display" aria-live="polite">
+      <span id="timeDisplay">00:00:00</span>
+      <span id="milliseconds" class="milliseconds">000</span>
+    </section>
+
+    <section class="controls" aria-label="Stopwatch controls">
+      <button id="startStopBtn" type="button">Start</button>
+      <button id="clearBtn" type="button">Clear</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
